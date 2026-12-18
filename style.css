@@ -1,0 +1,307 @@
+body {
+    background: navy;
+    color: beige;
+}
+
+header {
+    text-align: center;
+}
+
+#resources {
+    position: absolute;
+    right: 50px;
+    top: 80px;
+    background: blue;
+    width: 400px;
+    padding: 16px 32px;
+    border: 4px solid lightgreen;
+    border-radius: 21px;
+}
+
+#shipsection {
+    position: absolute;
+    right: 50px;
+    top: 380px;
+    background: blue;
+    border: 4px solid lightgreen; 
+    border-radius: 21px;
+    width: 400px;
+    padding: 16px 32px;
+    font-size: 17px;
+}
+
+#missions {
+    background: blue;
+    border: 4px solid lightgreen;
+    width: 650px;
+    height: 300px;
+    border-radius: 21px;
+    padding: 8px 16px;
+}
+
+#mss {
+    display: flex;
+    gap: 12px;
+}
+
+.missioncard {
+    background: navy;
+    padding: 4px 8px;
+    border-radius: 14px;
+}
+
+#expeditionstatus {
+    background: blue;
+    border: 4px solid lightgreen;
+    margin-top: 16px;
+    width: 500px;
+    border-radius: 20px;
+    padding: 16px;
+}
+
+#staton {
+    color: rgb(118, 240, 118);
+}
+
+#yourfleet {
+    margin-top: 30px;
+}
+
+#shiplist {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    position: absolute;
+    bottom: -10px;
+    right: 40px;
+}
+
+.shipcard {
+    background: #111b2b;
+    border: 1px solid #263449;
+    border-radius: 21px;
+    padding: 20px; 
+}
+
+.shipcard h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.shiptype {
+    color: #94a3b8;
+}
+
+.shipstatus {
+    color: #22c55e;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+#buttons {
+    display: flex;
+    flex-direction: column;
+    width: 130px;
+    gap: 10px;
+    position: absolute;
+    left: 650px;
+    top: 600px;
+}
+
+.btnbtn {
+    height: 25px;
+    background: blue;
+    border: none;
+    color: white;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.btnbtn:hover {
+    transform: scaleX(1.1);
+}
+
+#shipshop {
+    gap: 25px;
+    background: green;
+    width: 80%;
+    height: 500px;
+    top: 20%;
+    z-index: 13;
+    position: fixed;
+    left: 10%;
+    border-radius: 21px;
+    display: none;
+}
+
+#shipshop h2 {
+    text-align: center;
+    font-size: 40px;
+}
+
+#parentshopitem {
+    display: flex;
+    gap: 50px;
+    top: 40%;
+    position: absolute;
+    left: 15%;
+}
+
+.shopitem {
+    background: darkgreen;
+    padding: 16px 32px;
+    border: 2px solid lightgreen;
+    border-radius: 21px;
+    width: 130px;;
+}
+
+#backbtn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 50px;
+    height: 30px;
+    font-size: 20px;
+    border-radius: 11px;
+    border: 2px solid black;
+    background: grey;
+    color: white;
+    transition: 0.3s;
+}
+.buyship {
+    width: 70px;
+    height: 30px;
+    border: 2px solid lightgreen;
+    background: green;
+    color: white;
+    border-radius: 11px;
+    text-align: center;
+    transition: 0.7s;
+}
+
+.buyship:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.buyship:disabled {
+    background: grey;
+    opacity: 1;
+    cursor: not-allowed;
+    color: black;
+}
+
+#ownedship {
+    bottom: -210px;
+    margin-left: 20px;
+    position: absolute;
+    background: blue;
+    padding: 5px 20px;
+    height: 170px;
+    margin-bottom: 20px;
+    border: 4px solid lightgreen;
+    border-radius: 21px;
+    width: 250px;
+}
+
+#avoidstarscreen {
+    position: fixed;
+    top: 20%;
+    left: 25%;
+    padding: 20px 20px;
+    width: 650px;
+    height: 300px;
+    background: purple;
+    text-align: center;
+    border-radius: 21px;
+    border: 5px solid lightpink;
+    display: none;
+}
+
+#circlecontainer {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.starcircle {
+    width: 75px;
+    height: 75px;
+    border: none;
+    border-radius: 50%;
+    cursor:pointer;
+    background: #38bdf8;
+}
+
+.starcircle:disabled {
+    cursor: default;
+}
+
+#gameresult {
+    font-weight: bold;
+    margin: 10px;
+    position: absolute;
+    top: 310px;
+    left: 25%;
+}
+
+#launchsection {
+    position: absolute;
+    background: purple;
+    left: 25%;
+    width: 650px;
+    height: 300px;
+    top: 30%;
+    border-radius: 21px;
+    padding: 16px 32px;
+    border: 5px solid lightpink;
+    display: none;
+    text-align: center;
+}
+
+#backbtn2 {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 60px;
+    height: 30px;
+    font-size: 18px;
+    background: rgb(252, 94, 252);
+    color: purple;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#backbtn2:hover, #backbtn:hover, #closemission:hover {
+    background: black;
+    color: white;
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+#closemission {
+    position: absolute;
+    left: 10px; 
+    top: 10px;
+    width: 60px;
+    height: 30px;
+    border-radius: 10px;
+    border: none;
+    background: rgb(252, 94, 252);
+    color: purple;
+    font-weight: bold;
+    font-size: 19px;
+    transition: 0.3s;
+}
+
+#notify {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    background: purple;
+    width: 300px;
+    text-align: center;
+}

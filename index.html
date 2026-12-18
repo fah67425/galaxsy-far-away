@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>galaxy: far away</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <h1>GALAXSY: FAR AWAY</h1>
+        </header>
+        <p id="commandcentre">main dashboard</p>
+        <p id="label">status::<span id="staton">online</span></p>
+
+        <section id="resources">
+            <h2>ship status</h2>
+            <h3>credits: <span id="credits">500</span></h3>
+            <h3>fuel: <span id="fuels">200</span></h3>
+            <h3>item discovers: <span id="research">0</span></h3>
+        </section>
+
+        <section id="yourfleet">
+            <h2>your fleet</h2>
+
+            <p id="fleetcount">0 / 3 ships</p>
+            <div id="shiplist"></div>
+            <div id="ownedship">
+                <h2>owned ship</h2>
+            </div>
+        </section>
+
+        <section id="shipsection">
+            <p>totalship: 3</p>
+            <p>available ship: <span id="availableship">1</span></p>
+            <p>on mission: <span id="shipon">0</span></p>
+        </section>
+
+        <section id="missions">
+            <h2>mission: find all the planet</h2>
+
+            <div id="mss">
+                <div class="missioncard">
+                    <h3>explore mars planet</h3>
+                    <p>mars is the coldest planet in the history of galaxsy. it is also the most common planet to find</p>
+                    <p>difficulty: easy</p>
+                </div>
+                <div class="missioncard">
+                    <h3>explore jupiter planet</h3>
+                    <p>planet jupiter is the most stunning planet to explore it</p>
+                    <p>difficulty: normal</p>
+                </div>
+                <div class="missioncard">
+                    <h3>explore mercury planet</h3>
+                    <p>mercury, the smallest planet in galaxsy. smaller than any planet out there. the small size make it hard to spot</p>
+                    <p>difficulty: hard</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="expeditionstatus">
+            <p>current expedition: none</p>
+            <p>last discovery: none</p>
+        </section>
+
+        <div id="buttons">
+            <button class="btnbtn" onclick="openshipshop()">OPEN SHIP SHOP</button>
+            <button class="btnbtn" onclick="openshiplaunch()">explore the sky</button>
+            <button class="btnbtn">btn3</button>
+        </div>
+
+        <div id="shipshop">
+            <button id="backbtn" onclick="closeshipshop()">&larr;</button>
+
+            <h2>ship shop</h2>
+
+            <div id="parentshopitem">
+                <div class="shopitem">
+                    <h3>scout ship</h3>
+                    <p>price: 200 credits</p>
+                    <p>fast ship</p>
+                    <button id="buyscout" class="buyship" onclick="buyship('scout')">Buy</button>
+                </div>
+
+                <div class="shopitem">
+                    <h3>fighter ship</h3>
+                    <p>price: 300 credits</p>
+                    <p>ship that good for combat</p>
+                    <button id="buyfighter" class="buyship" onclick="buyship('fighter')">Buy</button>
+                </div>
+
+                <div class="shopitem">
+                    <h3>explorer ship</h3>
+                    <p>price: 400 credits</p>
+                    <p>good at researching</p>
+                    <button id="buyexplorer" class="buyship" onclick="buyship('explorer')">Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <section id="avoidstarscreen">
+            <button id="closemission">&larr;</button>
+            <h2>avoid the star!</h2>
+            <p id="gameinstruction">click the odd circle</p>
+            <p id="gametimer">time: 5</p>
+            <p id="gameattempt">attemps: 1</p>
+
+            <div id="circlecontainer">
+                <button class="starcircle" id="circle0"></button>
+                <button class="starcircle" id="circle1"></button>
+                <button class="starcircle" id="circle2"></button>
+            </div>
+
+            <p id="gameresult"></p>
+        </section>
+
+        <div id="launchsection">
+            <button id="backbtn2" onclick="closeshiplaunch()">&larr;</button>
+
+            <h2>launch ship</h2>
+
+            <label for="shipselection">select your ship:</label>
+
+            <select id="shipselection">
+                <option value="">chose a ship</option>
+            </select>
+
+            <button id="launchbtn">LAUNCH MISSION</button>
+
+            <p id="launchmesssage"></p>
+        </div>
+
+        <div id="notify">
+            <h2>notify</h2>
+            <p>notifydesc</p>
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+</html>
