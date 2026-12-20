@@ -1,6 +1,6 @@
 let credits = 500;
 let fuel = 200;
-let discovers = 0;
+//let discovers = 0;
 let research = 0;
 let totalship = 3;
 let shipshopopened = false;
@@ -11,6 +11,9 @@ let attemptleft = 1;
 let missionactive = false;
 let oddcircle = 0;
 let currentship = "";
+let notifytimer;
+let mission1completed = false;
+let mission2completed = false;
 
 const circles = [
     document.getElementById("circle0"),
@@ -101,6 +104,7 @@ function buyship(ship) {
     document.getElementById("buy" + ship).disabled = true;
     document.getElementById("buy" + ship).textContent = "OWNED";
 
+    shownotification("you bought " + ship + "ship", "");
     updatecredits();
     displayships();
     updateshipselection();
@@ -111,6 +115,12 @@ function updatecredits() {
 }
 
 function staravoidstar(shipname) { //messed up func
+    if (fuel < 100) {
+        alert("at least 100 fuel needed, refuel your ship b4 start a mission!");
+        return;
+    }
+
+    shownotification("you are on mission");
     currentship = shipname;
     timeleft = 5;
     attemptleft = 1;
@@ -125,6 +135,8 @@ function staravoidstar(shipname) { //messed up func
     }
 
     document.getElementById("avoidstarscreen").style.display = "block";
+    document.getElementById("currentexpedition").textContent = "current expedition: " + shipname;
+    document.getElementById("currentexpedition").classList.add("crnt");
     document.getElementById("gameresult").textContent = "";
 
     circles.forEach(circle => circle.disabled = false);
@@ -186,18 +198,24 @@ function endmission(success) {
 
     if (success) {
         research += 20;
-        credits += 30;
-        result.textContent = "MISSION SUCCESS, +20 RESEARCH POINTS +50 CREDITS";
+        credits += 100;
+        fuel -= 20;
+        result.textContent = "MISSION SUCCESS, +20 RESEARCH POINTS +100 CREDITS";
         document.getElementById("research").textContent = research;
+        document.getElementById("fuels").textContent = fuel;
+        shownotification("mission passed :)", "you earned 20 research coins and 100 credits")
     } else {
-        fuel = Math.max(0, fuel - 10);
-        result.textContent = "mission failed! -10 fuel";
+        fuel = Math.max(0, fuel - 30);
+        result.textContent = "mission failed! -30 fuel";
         document.getElementById("fuels").textContent = fuel;
     }
 
     const ship = ships.find(item => item.name === currentship);
     if (ship) ship.status = "available";
 
+    document.getElementById("currentexpedition").textContent = "current expedition: none";
+    document.getElementById("currentexpedition").classList.remove("crnt");
+    planet();
     displayships();
     updatecredits();
 }
@@ -230,6 +248,25 @@ function closeshiplaunch() {
     document.getElementById("launchsection").style.display = "none";
 }
 
+function shownotification(message, desc) {
+    document.getElementById("notify").style.display = "block";
+    document.getElementById("notify").classList.remove("notification");
+
+    void document.getElementById("notify").offsetWidth;
+    document.getElementById("notify").classList.add("notification");
+
+    document.getElementById("mainnotify").textContent = message;
+    document.getElementById("notifydesc").textContent = desc;
+
+    clearTimeout(notifytimer);
+
+    notifytimer = setTimeout(function() {
+        document.getElementById("notify").style.display = "none";
+    }, 3000);
+}
+
+
+
 document.getElementById("launchbtn").addEventListener("click", () => {
     const selectedship = document.getElementById("shipselection").value;
     const message = document.getElementById("launchmesssage");
@@ -250,6 +287,7 @@ document.getElementById("launchbtn").addEventListener("click", () => {
     }
 
     ship.status = "on mission";
+    
     displayships();
     updateshipselection();
 
@@ -257,7 +295,7 @@ document.getElementById("launchbtn").addEventListener("click", () => {
 
     document.getElementById("launchsection").style.display = "none";
     staravoidstar(selectedship);
-})
+});
 
 document.getElementById("closemission").addEventListener("click", () => {
     if (missionactive) {
@@ -265,5 +303,50 @@ document.getElementById("closemission").addEventListener("click", () => {
     }
 
     document.getElementById("avoidstarscreen").style.display = "none";
-})
-//displayships();
+});
+
+function refuel() {
+    if (fuel >= 200) {
+        alert("your fuel is full, no need to refuel it!");
+        return;
+    }
+
+    fuel += 50;
+    credits -= 50;
+    document.getElementById("fuels").textContent = fuel;
+    updatecredits();
+    shownotification("your ship is refuel", "+50 fuel, -50 coins");
+
+    if (fuel >= 200) {
+        fuel = 200;
+    }
+}
+
+function planet() {
+    if (research < 20) return;
+
+    if (research >= 60 && !mission2completed) {
+        document.getElementById("mercurylock").textContent = "unlocked";
+        document.getElementById("mercurylock").classList.add("unlocked");
+        mission2completed = true;
+        credits += 300;
+
+        setTimeout(function() {
+            shownotification("mission 2 completed!", "you has umlocked mercury planet! +300 credits");
+        }, 3000);
+    }
+
+    if (!mission1completed) {
+        document.getElementById("marslock").textContent = "unlocked";
+        document.getElementById("marslock").classList.add("unlocked");
+        mission1completed = true;
+        credits += 190;
+
+        setTimeout(function() {
+            shownotification("completed mission 1", "you has unlocked mard planet! +190 credits");
+        }, 3000);
+    }
+
+    updatecredits();
+}
+//displayships(); 

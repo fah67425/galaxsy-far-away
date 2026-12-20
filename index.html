@@ -17,7 +17,7 @@
             <h2>ship status</h2>
             <h3>credits: <span id="credits">500</span></h3>
             <h3>fuel: <span id="fuels">200</span></h3>
-            <h3>item discovers: <span id="research">0</span></h3>
+            <h3>discovery points: <span id="research">0</span></h3>
         </section>
 
         <section id="yourfleet">
@@ -36,6 +36,12 @@
             <p>on mission: <span id="shipon">0</span></p>
         </section>
 
+        <section id="instruction">
+            <p>-the objective of this game is to buy all 3 ships</p>
+            <p>-fighter ship is recommended for first buy</p>
+            <p>-earn coins by completing mission and a successfull explore</p>
+        </section>
+
         <section id="missions">
             <h2>mission: find all the planet</h2>
 
@@ -43,30 +49,28 @@
                 <div class="missioncard">
                     <h3>explore mars planet</h3>
                     <p>mars is the coldest planet in the history of galaxsy. it is also the most common planet to find</p>
-                    <p>difficulty: easy</p>
+                    <p>difficulty: easy | cost to unlock: 20 discoveries points</p>
+                    <strong id="marslock">locked</strong>
                 </div>
-                <div class="missioncard">
-                    <h3>explore jupiter planet</h3>
-                    <p>planet jupiter is the most stunning planet to explore it</p>
-                    <p>difficulty: normal</p>
-                </div>
+                
                 <div class="missioncard">
                     <h3>explore mercury planet</h3>
                     <p>mercury, the smallest planet in galaxsy. smaller than any planet out there. the small size make it hard to spot</p>
-                    <p>difficulty: hard</p>
+                    <p>difficulty: hard | cost to unlock: 60</p>
+                    <strong id="mercurylock">locked</strong>
                 </div>
             </div>
         </section>
 
         <section id="expeditionstatus">
-            <p>current expedition: none</p>
+            <p id="currentexpedition">current expedition: none</p>
             <p>last discovery: none</p>
         </section>
 
         <div id="buttons">
             <button class="btnbtn" onclick="openshipshop()">OPEN SHIP SHOP</button>
             <button class="btnbtn" onclick="openshiplaunch()">explore the sky</button>
-            <button class="btnbtn">btn3</button>
+            <button class="btnbtn" onclick="refuel()">REFUEL SHIP</button>
         </div>
 
         <div id="shipshop">
@@ -131,8 +135,8 @@
         </div>
 
         <div id="notify">
-            <h2>notify</h2>
-            <p>notifydesc</p>
+            <h2 id="mainnotify">notify</h2>
+            <p id="notifydesc">notifydesc</p>
         </div>
 
         <script src="main.js"></script>

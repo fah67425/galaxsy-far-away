@@ -1,6 +1,7 @@
 body {
     background: navy;
     color: beige;
+    overflow: hidden;
 }
 
 header {
@@ -300,8 +301,76 @@ header {
 #notify {
     position: absolute;
     right: 20px;
-    bottom: 20px;
+    bottom: 30px;
     background: purple;
     width: 300px;
     text-align: center;
+    display: none;
+    border-radius: 21px;
+    border: 2px solid lightgreen;
+}
+
+.notification {
+    display: block;
+    animation: notification 0.3s ease;
+}
+
+@keyframes notification {
+    0% {
+        transform: translateX(100px);
+    }
+
+    30% {
+        transform: translateX(50px);
+    }
+
+    70% {
+        transform: translateX(10px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+select {
+    background: grey;
+    color: white;
+    outline: none;
+    padding: 16px 32px;
+    border-radius: 21px;
+}
+
+#launchbtn {
+    padding: 16px 32px;
+    outline: none;
+    background: grey;
+    color: white;
+    border-radius: 21px;
+    border: none;
+    transition: 0.3s;
+}
+
+#launchbtn:hover {
+    background: black;
+    transform: translateY(-5px);
+    cursor: pointer;
+}
+
+strong {
+    color: red;
+}
+
+.unlocked {
+    color: lightgreen;
+}
+
+.crnt {
+    color: gold;
+}
+
+#instruction {
+    position: absolute;
+    top: 90px;
+    left: 200px;
 }
