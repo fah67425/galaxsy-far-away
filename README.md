@@ -77,7 +77,7 @@ Each spaceship has a unique advantage to help you complete missions.
 
 ## Play the Game
 
-
+https://fah67425.github.io/galaxsy-far-away/
 
 ## Creator
 
