@@ -69,6 +69,7 @@
 
         <div id="buttons">
             <button class="btnbtn" onclick="openshipshop()">OPEN SHIP SHOP</button>
+            <button class="btnbtn" onclick="opentoolsshop()">OPEN TOOLS SHOP</button>
             <button class="btnbtn" onclick="openshiplaunch()">explore the sky</button>
             <button class="btnbtn" onclick="refuel()">REFUEL SHIP</button>
         </div>
@@ -98,6 +99,34 @@
                     <p>price: 400 credits</p>
                     <p>good at researching</p>
                     <button id="buyexplorer" class="buyship" onclick="buyship('explorer')">Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tooltoolshop">      
+            <button id="backback" onclick="closetoolshop()">&larr;</button>
+            <h2>tools shop</h2>
+            
+            <div id="toolshop">
+                <div class="toolshopitem">
+                    <h3>fuel saver</h3>
+                    <p>price: 200 credits</p>
+                    <p>no fuel deducted at a successfull trip and reduced the fuel deduction on failed trip</p>
+                    <button class="buytools" id="buyfuelsaver" onclick="buytool('fuelsaver')">Buy</button>
+                </div>
+
+                <div class="toolshopitem">
+                    <h3>research boost</h3>
+                    <p>price: 210 credits</p>
+                    <p>+30 more research point and +50 credits more after a successful trip</p>
+                    <button class="buytools" id="researchboost" onclick="">Buy</button>
+                </div>
+
+                <div class="toolshopitem">
+                    <h3>emergency exchange</h3>
+                    <p>price: <strong>50 researh points</strong></p>
+                    <p>convert 50 research points to 50 credits for emergency uses</p>
+                    <button class="buytools" id="emergencyexchange" onclick="">Buy</button>
                 </div>
             </div>
         </div>

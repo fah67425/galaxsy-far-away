@@ -106,16 +106,17 @@ header {
     gap: 10px;
     position: absolute;
     left: 650px;
-    top: 600px;
+    top: 550px;
 }
 
 .btnbtn {
-    height: 25px;
+    height: 35px;
     background: blue;
     border: none;
     color: white;
     border-radius: 15px;
     transition: 0.3s;
+    border: 2px solid lightgreen;
 }
 
 .btnbtn:hover {
@@ -373,4 +374,78 @@ strong {
     position: absolute;
     top: 90px;
     left: 200px;
+}
+
+#tooltoolshop {
+    background: green;
+    position: absolute;
+    top: 20%;
+    width: 80%;
+    left: 10%;
+    text-align: center;
+    height: 450px;
+    border: 4px solid lightgreen;
+    border-radius: 21px;
+    display: none;
+}
+
+#toolshop {
+    display: flex;
+    gap: 10px;
+}
+
+.toolshopitem {
+    background: #5ece8d;
+    color: black;
+    height: 300px;
+    margin-left: 20px;
+    margin-right: 20px;
+    border-radius: 21px;
+}
+
+.toolshopitem strong {
+    color: darkred;
+}
+
+#backback {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    width: 60px;
+    height: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    background: orange;
+    color: darkgreen;
+    border: none;
+    border-radius: 21px;
+    transition: 1s;
+}
+
+#backback:hover {
+    transform: rotateZ(720deg) scale(1.2);
+    background: black;
+    color: white;
+}
+
+.buytools {
+    width: 70px;
+    height: 30px;
+    background: green;
+    color: lightpink;
+    border: none;
+    border-radius: 10px;
+    transition: 1s;
+}
+
+.buytools:hover {
+    transform: scale(1.1) rotateZ(720deg);
+    background: black;
+    color: white;
+    cursor: pointer;
+}
+
+#buyfuelsaver:disabled {
+    background: grey;
+    cursor: not-allowed;
 }

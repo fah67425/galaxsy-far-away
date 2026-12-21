@@ -14,6 +14,7 @@ let currentship = "";
 let notifytimer;
 let mission1completed = false;
 let mission2completed = false;
+let purchasedfuelsaver = false;
 
 const circles = [
     document.getElementById("circle0"),
@@ -349,4 +350,27 @@ function planet() {
 
     updatecredits();
 }
-//displayships(); 
+
+function buytool(item) {
+    let price = 0;
+
+    if (item === "fuelsaver") {
+        price = 200;
+        if (credits < price) {
+            alert("not enough credits!");
+        }
+        purchasedfuelsaver = true;
+        document.getElementById("buyfuelsaver").disabled = true;
+    }
+
+    credits -= price;
+    updatecredits();
+}
+
+function opentoolsshop() {
+    document.getElementById("tooltoolshop").style.display = "block";
+}
+
+function closetoolshop() {
+    document.getElementById("tooltoolshop").style.display = "none";
+}
